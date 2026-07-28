@@ -1,0 +1,47 @@
+name: kali-portfolio
+
+services:
+  web:
+    build:
+      context: .
+      target: development
+
+    init: true
+
+    env_file:
+      - .env
+
+    ports:
+      - "${APP_PORT:-3023}:3000"
+
+    environment:
+      NODE_ENV: development
+      NEXT_TELEMETRY_DISABLED: "${NEXT_TELEMETRY_DISABLED:-1}"
+      APP_URL: "${APP_URL:-http://localhost:3023}"
+
+    develop:
+      watch:
+        - action: sync
+          path: .
+          target: /app
+          initial_sync: true
+          ignore:
+            - node_modules/
+            - .next/
+            - .git/
+            - coverage/
+            - reports/
+            - playwright-report/
+            - test-results/
+
+        - action: rebuild
+          path: package.json
+
+        - action: rebuild
+          path: pnpm-lock.yaml
+
+        - action: rebuild
+          path: pnpm-workspace.yaml
+
+        - action: rebuild
+          path: Dockerfile

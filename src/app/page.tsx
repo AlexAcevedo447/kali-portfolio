@@ -1,7 +1,5 @@
+import { HomeRoute } from "@/composition/routes/HomeRoute";
+
 export default function Home() {
-  return (
-    <main>
-      <div>Hello world!</div>
-    </main>
-  );
+  return <HomeRoute />;
 }

@@ -1,0 +1,14 @@
+.git
+.github
+.next
+node_modules
+coverage
+playwright-report
+test-results
+.vscode
+.idea
+.DS_Store
+*.log
+.env
+.env.*
+!.env.example
